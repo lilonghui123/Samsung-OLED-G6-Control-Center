@@ -563,6 +563,10 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             }
             else
             {
+                // 枚举阶段刚关闭过 DDC 会话，显示驱动需要一点时间回收句柄；
+                // 立刻重开是“系统未返回物理显示器”的主要来源。
+                if (_ddc is null) Thread.Sleep(700);
+
                 lock (_ddcGate)
                 {
                     session = _monitorService.OpenDdc(device, out var openError);
