@@ -1,0 +1,222 @@
+<UserControl x:Class="SamsungOLEDG6.App.Views.HardwareMonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="RowLabel" TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="RowValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="显示器" Style="{StaticResource H2}" />
+                        <Border Height="1" Background="{StaticResource HairLine}" Margin="0,10,0,8" />
+
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="型号" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding MonitorName}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="EDID 型号标识" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding MonitorModel}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="序列号" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding SerialNumber}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="制造日期" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding ManufactureDate}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="面板信息" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding PanelInfo}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="EDID 版本" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding EdidVersion}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="连接接口" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding ConnectionName}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="色深" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding PanelBitDepth}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid>
+                            <TextBlock Text="是否目标机型" Style="{StaticResource RowLabel}" />
+                            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12.5">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="否 · 已连接其他型号" />
+                                        <Setter Property="Foreground" Value="{StaticResource TextDim}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsTargetModel}" Value="True">
+                                                <Setter Property="Text" Value="是 · LS27DG610" />
+                                                <Setter Property="Foreground" Value="#FF6EE7A0" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="信号与同步" Style="{StaticResource H2}" />
+                        <Border Height="1" Background="{StaticResource HairLine}" Margin="0,10,0,8" />
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="当前分辨率" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding ResolutionText}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="当前刷新率" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding RefreshText}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="HDR 状态" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding HdrText}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="VRR 自适应同步" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding VrrText}" Style="{StaticResource RowValue}"
+                                       TextWrapping="Wrap" TextTrimming="None" TextAlignment="Right"
+                                       MaxWidth="220" Margin="96,0,0,0" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="DDC/CI 通信" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding DdcText}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="当前亮度" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding BrightnessText}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="当前色温" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding ColorTempText}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid>
+                            <TextBlock Text="显示器工作时间" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding UsageTimeText}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="显卡" Style="{StaticResource H2}" />
+                        <Border Height="1" Background="{StaticResource HairLine}" Margin="0,10,0,8" />
+                        <Grid Margin="0,0,0,9">
+                            <TextBlock Text="显卡型号" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding GpuName}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                        <Grid>
+                            <TextBlock Text="驱动版本" Style="{StaticResource RowLabel}" />
+                            <TextBlock Text="{Binding GpuDriver}" Style="{StaticResource RowValue}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="VCP 能力表（实测）" Style="{StaticResource H2}" />
+                            <Button HorizontalAlignment="Right" Style="{StaticResource GhostButton}" Padding="10,4"
+                                    Content="复制诊断信息" Command="{Binding CopyDiagnosticsCommand}" />
+                        </Grid>
+                        <TextBlock Text="来自显示器 DDC/CI Capabilities 字符串，仅展示真实返回的代码。能力表由固件返回，不同输入源或固件版本下条目数可能略有差异。" Style="{StaticResource Caption}" FontSize="10.5" Margin="0,4,0,10" TextWrapping="Wrap" />
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="58" />
+                                <ColumnDefinition Width="58" />
+                                <ColumnDefinition Width="58" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="VCP" Style="{StaticResource Caption}" FontSize="10" />
+                            <TextBlock Grid.Column="1" Text="名称" Style="{StaticResource Caption}" FontSize="10" />
+                            <TextBlock Grid.Column="2" Text="当前" Style="{StaticResource Caption}" FontSize="10" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="3" Text="最大" Style="{StaticResource Caption}" FontSize="10" HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="4" Text="类型" Style="{StaticResource Caption}" FontSize="10" HorizontalAlignment="Right" />
+                        </Grid>
+                        <Border Height="1" Background="{StaticResource HairLine}" Margin="0,0,0,6" />
+
+                        <ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding VcpRows}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,3">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="46" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="58" />
+                                                <ColumnDefinition Width="58" />
+                                                <ColumnDefinition Width="58" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Code}" Style="{StaticResource Mono}" FontSize="11" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="11.5" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Current}" Style="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Maximum}" Style="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Kind}" FontSize="10" Foreground="{StaticResource TextDim}" HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="运行日志" Style="{StaticResource H2}" />
+                            <Button HorizontalAlignment="Right" Style="{StaticResource GhostButton}" Padding="10,4"
+                                    Content="打开日志目录" Command="{Binding OpenLogFolderCommand}" />
+                        </Grid>
+                        <TextBlock Text="{Binding LogDirectory}" Style="{StaticResource Mono}" FontSize="10" Margin="0,4,0,8"
+                                   TextTrimming="CharacterEllipsis" />
+                        <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding LogLines}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" Style="{StaticResource Mono}" FontSize="10.5"
+                                                   TextWrapping="Wrap" Margin="0,1" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="读取失败说明" Style="{StaticResource H2}" />
+                        <TextBlock Text="凡显示“不支持读取”的项目，均来自对应 API 未返回有效值或显示器未开放该 VCP。软件不会用估计值填充，也不会把缓存值当成实时值。"
+                                   Style="{StaticResource Caption}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

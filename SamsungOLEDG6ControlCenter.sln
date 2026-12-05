@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{68EAB6A9-C2B6-4EC5-B625-EAA46FDE3091}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SamsungOLEDG6.App", "src\SamsungOLEDG6.App\SamsungOLEDG6.App.csproj", "{AF46A4F4-5F4B-41BC-838E-A47300C5C286}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AF46A4F4-5F4B-41BC-838E-A47300C5C286}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF46A4F4-5F4B-41BC-838E-A47300C5C286}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF46A4F4-5F4B-41BC-838E-A47300C5C286}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF46A4F4-5F4B-41BC-838E-A47300C5C286}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{AF46A4F4-5F4B-41BC-838E-A47300C5C286} = {68EAB6A9-C2B6-4EC5-B625-EAA46FDE3091}
+	EndGlobalSection
+EndGlobal

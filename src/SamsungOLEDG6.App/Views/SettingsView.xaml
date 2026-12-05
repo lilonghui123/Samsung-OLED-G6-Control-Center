@@ -1,0 +1,132 @@
+<UserControl x:Class="SamsungOLEDG6.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="启动与窗口行为" Style="{StaticResource H2}" />
+                        <Border Height="1" Background="{StaticResource HairLine}" Margin="0,10,0,12" />
+
+                        <Grid Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="开机自动启动" FontSize="13" />
+                                <TextBlock Text="写入当前用户的启动项，不申请管理员权限" Style="{StaticResource Caption}" FontSize="10.5" />
+                            </StackPanel>
+                            <CheckBox Style="{StaticResource Toggle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                      IsChecked="{Binding ToggleStartWithWindows, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="最小化到系统托盘" FontSize="13" />
+                                <TextBlock Text="点击最小化时隐藏任务栏按钮，保留托盘图标" Style="{StaticResource Caption}" FontSize="10.5" />
+                            </StackPanel>
+                            <CheckBox Style="{StaticResource Toggle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                      IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="关闭窗口时最小化到托盘" FontSize="13" />
+                                <TextBlock Text="关闭则直接退出程序并停止监测" Style="{StaticResource Caption}" FontSize="10.5" />
+                            </StackPanel>
+                            <CheckBox Style="{StaticResource Toggle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                      IsChecked="{Binding CloseToTray, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="数据备份" Style="{StaticResource H2}" />
+                        <TextBlock Text="备份内容包括设置、配置档案、OLED 统计与 ICC 备份清单，导出为单个 JSON 包。" Style="{StaticResource Caption}" Margin="0,6,0,12" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource PrimaryButton}" Padding="14,7" Content="备份设置" Command="{Binding BackupSettingsCommand}" />
+                            <Button Style="{StaticResource GhostButton}" Padding="14,7" Margin="8,0,0,0" Content="从备份恢复" Command="{Binding RestoreSettingsCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="OLED 提醒" Style="{StaticResource H2}" />
+                        <TextBlock Text="提醒阈值与任务栏遮罩在“OLED 保护”页面统一管理。" Style="{StaticResource Caption}" Margin="0,6,0,10" />
+                        <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Padding="12,6"
+                                Content="前往 OLED 保护" Command="{Binding NavigateCommand}" CommandParameter="Oled" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="关于本软件" Style="{StaticResource H2}" />
+                        <Border Height="1" Background="{StaticResource HairLine}" Margin="0,10,0,12" />
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="软件名称" Style="{StaticResource Caption}" FontSize="12" />
+                            <TextBlock Text="{Binding ProductNameText}" HorizontalAlignment="Right" FontSize="12.5" />
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="版本" Style="{StaticResource Caption}" FontSize="12" />
+                            <TextBlock Text="{Binding VersionText}" HorizontalAlignment="Right" FontSize="12.5" />
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="适配机型" Style="{StaticResource Caption}" FontSize="12" />
+                            <TextBlock Text="{Binding MonitorName}" HorizontalAlignment="Right" FontSize="12.5" />
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="安装目录" Style="{StaticResource Caption}" FontSize="12" />
+                            <TextBlock Text="{Binding InstallDirectory}" HorizontalAlignment="Right" FontSize="11.5"
+                                       TextTrimming="CharacterEllipsis" MaxWidth="360" ToolTip="{Binding InstallDirectory}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="数据目录" Style="{StaticResource Caption}" FontSize="12" />
+                            <TextBlock Text="{Binding DataDirectory}" HorizontalAlignment="Right" FontSize="11.5"
+                                       TextTrimming="CharacterEllipsis" MaxWidth="360" ToolTip="{Binding DataDirectory}" />
+                        </Grid>
+                        <Grid>
+                            <TextBlock Text="日志目录" Style="{StaticResource Caption}" FontSize="12" />
+                            <TextBlock Text="{Binding LogDirectory}" HorizontalAlignment="Right" FontSize="11.5"
+                                       TextTrimming="CharacterEllipsis" MaxWidth="360" ToolTip="{Binding LogDirectory}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="诊断" Style="{StaticResource H2}" />
+                        <TextBlock Text="复制内容包含显示器 EDID 摘要、当前模式、DDC 能力串与最近错误，便于定位问题。" Style="{StaticResource Caption}" Margin="0,6,0,10" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource GhostButton}" Padding="12,6" Content="复制诊断信息" Command="{Binding CopyDiagnosticsCommand}" />
+                            <Button Style="{StaticResource GhostButton}" Padding="12,6" Margin="8,0,0,0" Content="打开日志" Command="{Binding OpenLogFolderCommand}" />
+                            <Button Style="{StaticResource GhostButton}" Padding="12,6" Margin="8,0,0,0" Content="打开数据目录" Command="{Binding OpenDataFolderCommand}" />
+                        </StackPanel>
+                        <Border Style="{StaticResource CardTight}" Background="{StaticResource Surface2}" Margin="0,12,0,0">
+                            <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto">
+                                <TextBlock Text="{Binding DiagnosticSummary}" Style="{StaticResource Mono}" FontSize="10.5"
+                                           TextWrapping="Wrap" />
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="安全边界" Style="{StaticResource H2}" />
+                        <TextBlock Text="· 不安装任何第三方驱动，不修改显示器固件。" Style="{StaticResource Body}" FontSize="12" Margin="0,6,0,0" />
+                        <TextBlock Text="· 不绕过 Windows 驱动签名与安全机制。" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
+                        <TextBlock Text="· 只使用 Windows 显示配置、DDC/CI、ICC 管理与 EDID 读取的公开接口。" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
+                        <TextBlock Text="· 厂商私有 VCP 码仅只读展示，绝不写入。" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,9 @@
+# 构建产物
+**/bin/
+**/obj/
+.vs/
+*.user
+
+# 发布的二进制与安装包（通过 GitHub Release 分发，避免仓库过大）
+dist/
+versions/*/exe/*.exe

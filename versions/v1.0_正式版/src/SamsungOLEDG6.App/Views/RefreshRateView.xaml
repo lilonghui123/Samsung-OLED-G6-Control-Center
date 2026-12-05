@@ -1,0 +1,146 @@
+<UserControl x:Class="SamsungOLEDG6.App.Views.RefreshRateView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel>
+
+            <Border CornerRadius="18" Background="{StaticResource HeroGradient}" BorderBrush="#FF243149"
+                    BorderThickness="1" Padding="24,18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="当前输出模式" Style="{StaticResource Caption}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Text="{Binding ResolutionText}" Style="{StaticResource H1}" FontSize="28" />
+                            <TextBlock Text=" @ " Style="{StaticResource H1}" FontSize="24" Foreground="{StaticResource TextDim}" />
+                            <TextBlock Text="{Binding RefreshText}" Style="{StaticResource H1}" FontSize="28" Foreground="#FF7FB2FF" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding RefreshSupportNote}" Style="{StaticResource Caption}" Margin="0,6,0,0" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Style="{StaticResource Tag}" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ConnectionName}" FontSize="11.5" Foreground="#FFC7D3E8" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="刷新率切换" Style="{StaticResource H2}" />
+                            <TextBlock Text="列表由 Windows 显示配置 API 与当前显示器真实支持的模式枚举得出。不支持的档位直接标记为“不支持”且不可点击，不会出现在可选项中。"
+                                       Style="{StaticResource Caption}" Margin="0,4,0,0" MaxWidth="820" HorizontalAlignment="Left" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource GhostButton}"
+                                Padding="12,6" Content="重新枚举" Command="{Binding RefreshCommand}" />
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding RefreshOptions}" Margin="0,16,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Margin="0,0,12,12" Cursor="Hand" MinWidth="150"
+                                        Command="{Binding DataContext.ApplyRefreshCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding IsSupported}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="bd" CornerRadius="12" Padding="16,14"
+                                                    Background="{StaticResource Surface2}"
+                                                    BorderBrush="{StaticResource HairLine}" BorderThickness="1">
+                                                <StackPanel>
+                                                    <Grid>
+                                                        <TextBlock x:Name="hz" Text="{Binding Label}" FontSize="22"
+                                                                   FontWeight="SemiBold" />
+                                                    </Grid>
+                                                    <TextBlock x:Name="status" Text="{Binding StatusText}" FontSize="11"
+                                                               Foreground="{StaticResource TextDim}" Margin="0,6,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                                </Trigger>
+                                                <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                    <Setter TargetName="status" Property="Foreground" Value="#FF6EE7A0" />
+                                                    <Setter TargetName="status" Property="FontWeight" Value="SemiBold" />
+                                                    <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                                    <Setter TargetName="hz" Property="Foreground" Value="#FF9EC2FF" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsSupported}" Value="False">
+                                                    <Setter TargetName="bd" Property="Opacity" Value="0.34" />
+                                                </DataTrigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Border Style="{StaticResource Tag}" Background="#FF2A1E12" BorderBrush="#FF513A1C" HorizontalAlignment="Left">
+                        <TextBlock Text="144 / 165 / 200 Hz 若未出现在可用列表，说明该显示器固件或当前接口链路未提供此模式，软件不会伪造。" FontSize="10.5" Foreground="#FFF3C27A" />
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.1*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,14,0">
+                    <StackPanel>
+                        <TextBlock Text="分辨率" Style="{StaticResource H2}" />
+                        <TextBlock Text="默认 2560 × 1440（2K QHD）。其余为显卡在 EDID 范围内提供的扩展模式，切换前请确认缩放设置。"
+                                   Style="{StaticResource Caption}" Margin="0,4,0,12" />
+                        <ItemsControl ItemsSource="{Binding ResolutionOptions}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Label}" FontSize="12.5" />
+                                            <TextBlock Text="{Binding SubText}" Style="{StaticResource Caption}" FontSize="10" />
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Style="{StaticResource Tag}" VerticalAlignment="Center"
+                                                Margin="0,0,8,0" Background="#FF10261A" BorderBrush="#FF1E4A31"
+                                                Visibility="{Binding IsCurrent, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="当前" FontSize="9.5" Foreground="#FF6EE7A0" />
+                                        </Border>
+                                        <Button Grid.Column="2" Style="{StaticResource GhostButton}" Padding="12,4"
+                                                Content="切换" VerticalAlignment="Center"
+                                                Command="{Binding DataContext.ApplyResolutionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="切换失败时" Style="{StaticResource H2}" />
+                        <TextBlock Text="· 若显示器黑屏后自动恢复，说明显卡拒绝了该模式，原模式会被恢复。" Style="{StaticResource Body}" FontSize="12" Margin="0,8,0,0" />
+                        <TextBlock Text="· 若切到高刷新率后出现闪屏，多为线缆带宽不足，建议使用随箱 DisplayPort 1.4 线。" Style="{StaticResource Body}" FontSize="12" Margin="0,6,0,0" />
+                        <TextBlock Text="· HDR 开启时部分刷新率组合不可用，可先关闭 HDR 再切换。" Style="{StaticResource Body}" FontSize="12" Margin="0,6,0,0" />
+                        <TextBlock Text="· 所有变更只作用于当前登录会话，不会写入显示器固件。" Style="{StaticResource Body}" FontSize="12" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

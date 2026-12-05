@@ -1,0 +1,227 @@
+<UserControl x:Class="SamsungOLEDG6.App.Views.OledProtectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <StackPanel>
+
+            <!-- 评分 -->
+            <Border CornerRadius="18" Background="{StaticResource HeroGradient}" BorderBrush="#FF2A2440"
+                    BorderThickness="1" Padding="24,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Width="104" Height="104" CornerRadius="52" Background="#FF120F1D"
+                            BorderBrush="#FF3B2F63" BorderThickness="2">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ProtectionScoreText}" FontSize="34" FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{Binding OledStatus.ProtectScore, Converter={StaticResource ScoreBrush}}" />
+                            <TextBlock Text="保护评分" FontSize="10" Foreground="{StaticResource TextDim}"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="22,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding RiskLevel}" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding StaticText}" Style="{StaticResource Caption}" Margin="0,6,0,0" />
+                        <TextBlock Text="评分基于前台窗口活跃度、连续静态时长与提醒响应情况实时计算，仅代表使用习惯风险，不代表面板寿命结论。"
+                                   Style="{StaticResource Caption}" FontSize="10.5" Margin="0,6,0,0" MaxWidth="560" />
+                    </StackPanel>
+
+                    <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" VerticalAlignment="Center"
+                            Content="记录一次面板刷新" Command="{Binding MarkPanelRefreshCommand}" />
+                </Grid>
+            </Border>
+
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 左：监测数据 -->
+                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="静态画面监测" Style="{StaticResource H2}" />
+                            <TextBlock Text="由本机前台窗口与输入空闲时间计算，不读取屏幕内容，也不上传任何数据。"
+                                       Style="{StaticResource Caption}" Margin="0,4,0,14" />
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="连续静态时长" Style="{StaticResource Caption}" FontSize="11" />
+                                    <TextBlock Text="{Binding StaticText}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="今日累计静态" Style="{StaticResource Caption}" FontSize="11" />
+                                    <TextBlock Text="{Binding TodayStaticText}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="本次会话" Style="{StaticResource Caption}" FontSize="11" />
+                                    <TextBlock Text="{Binding SessionText}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="上次面板刷新记录" Style="{StaticResource Caption}" FontSize="11" />
+                                    <TextBlock Text="{Binding LastRefreshText}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Border Height="1" Background="{StaticResource HairLine}" Margin="0,4,0,12" />
+                            <TextBlock Text="当前前台程序" Style="{StaticResource Caption}" FontSize="11" />
+                            <TextBlock Text="{Binding ForegroundText}" FontSize="12.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                        <StackPanel>
+                            <TextBlock Text="提醒策略" Style="{StaticResource H2}" />
+                            <TextBlock Text="提醒通过托盘气泡与窗口内浮层给出，不会强制接管屏幕或打断游戏。" Style="{StaticResource Caption}" Margin="0,4,0,12" />
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="启用 OLED 保护提醒" FontSize="13" />
+                                    <TextBlock Text="静态画面、长时间亮屏与游戏退出提醒总开关" Style="{StaticResource Caption}" FontSize="10.5" />
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{StaticResource Toggle}" VerticalAlignment="Center"
+                                          IsChecked="{Binding OledRemindersEnabled, Mode=TwoWay}" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="静态画面提醒阈值" FontSize="13" />
+                                    <TextBlock Text="连续静态达到该分钟数时提醒（1–60）" Style="{StaticResource Caption}" FontSize="10.5" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="64" Height="30" VerticalContentAlignment="Center"
+                                         HorizontalContentAlignment="Center"
+                                         Background="{StaticResource Surface2}" BorderBrush="{StaticResource HairLine}"
+                                         Foreground="{StaticResource Text}" FontSize="13" BorderThickness="1"
+                                         Text="{Binding StaticReminderMinutes, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="屏幕休息提醒阈值" FontSize="13" />
+                                    <TextBlock Text="连续亮屏达到该分钟数时建议息屏（5–240）" Style="{StaticResource Caption}" FontSize="10.5" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="64" Height="30" VerticalContentAlignment="Center"
+                                         HorizontalContentAlignment="Center"
+                                         Background="{StaticResource Surface2}" BorderBrush="{StaticResource HairLine}"
+                                         Foreground="{StaticResource Text}" FontSize="13" BorderThickness="1"
+                                         Text="{Binding ScreenOffReminderMinutes, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                            </Grid>
+
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="全屏游戏退出后提醒" FontSize="13" />
+                                    <TextBlock Text="检测到全屏游戏结束，提示让面板休息几分钟" Style="{StaticResource Caption}" FontSize="10.5" />
+                                </StackPanel>
+                                <CheckBox Style="{StaticResource Toggle}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                          IsChecked="{Binding GameExitReminder, Mode=TwoWay}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 右：桌面建议 + 面板维护 -->
+                <StackPanel Grid.Column="1">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="桌面防烧屏建议" Style="{StaticResource H2}" />
+                            <TextBlock Text="这些是软件能真实生效的桌面侧措施，可全部关闭。" Style="{StaticResource Caption}" Margin="0,4,0,12" />
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="深色桌面建议" FontSize="13" />
+                                    <TextBlock Text="提醒使用深色主题与纯黑壁纸，OLED 黑色像素不发光" Style="{StaticResource Caption}" FontSize="10.5" />
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{StaticResource Toggle}" VerticalAlignment="Center"
+                                          IsChecked="{Binding DarkDesktopHint, Mode=TwoWay}" />
+                            </Grid>
+
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="任务栏区域压暗" FontSize="13" />
+                                    <TextBlock Text="在屏幕最下方覆盖半透明层，降低静态任务栏亮度" Style="{StaticResource Caption}" FontSize="10.5" />
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{StaticResource Toggle}" VerticalAlignment="Center"
+                                          IsChecked="{Binding TaskbarDimEnabled, Mode=TwoWay}" />
+                            </Grid>
+
+                            <StackPanel Margin="0,4,0,0" IsEnabled="{Binding TaskbarDimEnabled}">
+                                <Grid>
+                                    <TextBlock Text="压暗强度" Style="{StaticResource Caption}" FontSize="10.5" />
+                                    <TextBlock HorizontalAlignment="Right" Text="{Binding TaskbarDimOpacity, StringFormat={}{0:P0}}"
+                                               Style="{StaticResource Caption}" FontSize="10.5" />
+                                </Grid>
+                                <Slider Style="{StaticResource FlatSlider}" Minimum="0.1" Maximum="0.9"
+                                        Value="{Binding TaskbarDimOpacity, Mode=TwoWay}" />
+                            </StackPanel>
+
+                            <Border Height="1" Background="{StaticResource HairLine}" Margin="0,10" />
+
+                            <TextBlock Text="任务栏自动隐藏" FontSize="13" />
+                            <TextBlock Text="Windows 设置 → 个性化 → 任务栏 → 任务栏行为 → 打开“自动隐藏任务栏”。该选项属于系统设置，本软件只提供跳转与说明。"
+                                       Style="{StaticResource Caption}" FontSize="10.5" Margin="0,4,0,8" />
+                            <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Padding="12,6"
+                                    Content="打开任务栏设置" Command="{Binding OpenUriCommand}"
+                                    CommandParameter="ms-settings:taskbar" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                        <StackPanel>
+                            <TextBlock Text="显示器内置面板维护" Style="{StaticResource H2}" />
+                            <TextBlock Text="G61SD 内置像素刷新与面板维护程序由显示器固件自行调度。本软件只做提醒与记录，不会主动触发、打断或频繁启动该程序，避免干扰固件保护逻辑。"
+                                       Style="{StaticResource Caption}" Margin="0,6,0,12" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource GhostButton}" Padding="14,7" Content="查看操作步骤"
+                                        Command="{Binding OpenOsdGuideCommand}" CommandParameter="oled" />
+                                <Button Style="{StaticResource GhostButton}" Padding="14,7" Margin="8,0,0,0"
+                                        Content="已执行，记录时间" Command="{Binding MarkPanelRefreshCommand}" />
+                            </StackPanel>
+                            <Border Style="{StaticResource Tag}" Background="#FF2A1E12" BorderBrush="#FF513A1C"
+                                    HorizontalAlignment="Left" Margin="0,14,0,0">
+                                <TextBlock Text="说明：软件无法完全防止 OLED 烧屏" FontSize="10.5" Foreground="#FFF3C27A" />
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
