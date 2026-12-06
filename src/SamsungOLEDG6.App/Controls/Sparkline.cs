@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Media;
+using SamsungOLEDG6.App.Localization;
 
 namespace SamsungOLEDG6.App.Controls;
 
@@ -96,7 +97,7 @@ public sealed class Sparkline : FrameworkElement
                 return;
             }
 
-            var text = new FormattedText("等待真实采样…", System.Globalization.CultureInfo.CurrentCulture,
+            var text = new FormattedText(LocalizationService.Instance.T("等待真实采样…"), System.Globalization.CultureInfo.CurrentCulture,
                 FlowDirection.LeftToRight, new Typeface("Microsoft YaHei UI"), 11,
                 new SolidColorBrush(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF)), 1.0);
             dc.DrawText(text, new Point(14, height / 2 - 8));

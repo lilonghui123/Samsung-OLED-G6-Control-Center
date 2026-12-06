@@ -1,12 +1,12 @@
-﻿<Window x:Class="SamsungOLEDG6.App.MainWindow"
+<Window x:Class="SamsungOLEDG6.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:SamsungOLEDG6.App.Localization"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:views="clr-namespace:SamsungOLEDG6.App.Views"
         Title="Samsung OLED G6 Control Center"
         Width="1480" Height="930" MinWidth="1200" MinHeight="780"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
-        Background="{StaticResource Bg}" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="{DynamicResource Bg}" UseLayoutRounding="True" SnapsToDevicePixels="True"
         Closing="OnWindowClosing" StateChanged="OnWindowStateChanged" SourceInitialized="OnSourceInitialized">
 
     <shell:WindowChrome.WindowChrome>
@@ -14,7 +14,7 @@
                             CornerRadius="0" UseAeroCaptionButtons="False" />
     </shell:WindowChrome.WindowChrome>
 
-    <Border Background="{StaticResource Bg}" BorderBrush="#FF1A2030" BorderThickness="1">
+    <Border Background="{DynamicResource Bg}" BorderBrush="{DynamicResource WindowBorder}" BorderThickness="1">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="238" />
@@ -22,7 +22,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- ================= 左侧导航 ================= -->
-            <Border Grid.Column="0" Background="#FF090B10" BorderBrush="#FF171C26" BorderThickness="0,0,1,0">
+            <Border Grid.Column="0" Background="{DynamicResource NavBg}" BorderBrush="{DynamicResource NavBorder}" BorderThickness="0,0,1,0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -32,17 +32,17 @@
 
                     <StackPanel Margin="20,20,20,14">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="36" Height="36" CornerRadius="10" Background="{StaticResource PurpleGradient}">
+                            <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource PurpleGradient}">
                                 <TextBlock Text="G6" FontWeight="Bold" FontSize="13" Foreground="White"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="SAMSUNG ODYSSEY" FontSize="9" Foreground="{StaticResource TextDim}"
+                                <TextBlock Text="SAMSUNG ODYSSEY" FontSize="9" Foreground="{DynamicResource TextDim}"
                                            FontWeight="SemiBold" />
                                 <TextBlock Text="G6 CONTROL CENTER" FontSize="12.5" FontWeight="Bold" />
                             </StackPanel>
                         </StackPanel>
-                        <Border Height="1" Background="#FF171C26" Margin="0,16,0,0" />
+                        <Border Height="1" Background="{DynamicResource NavBorder}" Margin="0,16,0,0" />
                     </StackPanel>
 
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -64,19 +64,19 @@
                                 <Ellipse Width="6" Height="6" VerticalAlignment="Center" Margin="0,0,6,0">
                                     <Ellipse.Style>
                                         <Style TargetType="Ellipse">
-                                            <Setter Property="Fill" Value="{StaticResource Success}" />
+                                            <Setter Property="Fill" Value="{DynamicResource Success}" />
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding SelectedMonitor.DdcAvailable}" Value="False">
-                                                    <Setter Property="Fill" Value="{StaticResource Danger}" />
+                                                    <Setter Property="Fill" Value="{DynamicResource Danger}" />
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
                                     </Ellipse.Style>
                                 </Ellipse>
-                                <TextBlock Text="{Binding DdcShort}" FontSize="11" Foreground="{StaticResource TextDim}" />
+                                <TextBlock Text="{loc:TrBind {Binding DdcShort}}" FontSize="11" Foreground="{DynamicResource TextDim}" />
                             </StackPanel>
                         </Border>
-                        <TextBlock Text="{Binding VersionText}" Style="{StaticResource Caption}" FontSize="10.5" />
+                        <TextBlock Text="{loc:TrBind {Binding VersionText}}" Style="{StaticResource Caption}" FontSize="10.5" />
                         <TextBlock Text="LS27DG610 · 240Hz OLED" Style="{StaticResource Caption}" FontSize="10.5" />
                     </StackPanel>
                 </Grid>
@@ -90,7 +90,7 @@
                     <RowDefinition Height="32" />
                 </Grid.RowDefinitions>
 
-                <Border Grid.Row="0" Background="#FF080A0F" BorderBrush="#FF171C26" BorderThickness="0,0,0,1">
+                <Border Grid.Row="0" Background="{DynamicResource TopBarBg}" BorderBrush="{DynamicResource NavBorder}" BorderThickness="0,0,0,1">
                     <Grid Margin="24,0,10,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
@@ -98,8 +98,8 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="{Binding PageTitle}" Style="{StaticResource H1}" FontSize="20" />
-                            <TextBlock Text="{Binding PageSubtitle}" Style="{StaticResource Caption}" Margin="0,1,0,0" />
+                            <TextBlock Text="{loc:TrBind {Binding PageTitle}}" Style="{StaticResource H1}" FontSize="20" />
+                            <TextBlock Text="{loc:TrBind {Binding PageSubtitle}}" Style="{StaticResource Caption}" Margin="0,1,0,0" />
                         </StackPanel>
 
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
@@ -109,8 +109,8 @@
                                       SelectedItem="{Binding SelectedMonitor, Mode=TwoWay}"
                                       DisplayMemberPath="DisplayName" VerticalAlignment="Center" />
                             <Button Style="{StaticResource GhostButton}" Height="34" Padding="14,0"
-                                    Margin="8,0,0,0" Command="{Binding RefreshCommand}" Content="刷新" />
-                            <Border Width="1" Height="22" Background="#FF1E2534" Margin="12,0" />
+                                    Margin="8,0,0,0" Command="{Binding RefreshCommand}" Content="{loc:Tr '刷新'}" />
+                            <Border Width="1" Height="22" Background="{DynamicResource Divider}" Margin="12,0" />
                             <Button Style="{StaticResource WindowButton}" Content="&#xE921;" Click="OnMinimizeClick" />
                             <Button Style="{StaticResource WindowButton}" Content="&#xE922;" Click="OnMaximizeClick" />
                             <Button Style="{StaticResource WindowButton}" Content="&#xE8BB;" Click="OnCloseClick" />
@@ -130,32 +130,32 @@
                     <views:SettingsView Visibility="{Binding CurrentPage, Converter={StaticResource PageVisibility}, ConverterParameter=Settings}" />
                 </Grid>
 
-                <Border Grid.Row="2" Background="#FF080A0F" BorderBrush="#FF171C26" BorderThickness="0,1,0,0">
+                <Border Grid.Row="2" Background="{DynamicResource TopBarBg}" BorderBrush="{DynamicResource NavBorder}" BorderThickness="0,1,0,0">
                     <Grid Margin="24,0,16,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Ellipse Width="6" Height="6" Margin="0,0,7,0" VerticalAlignment="Center">
                                 <Ellipse.Style>
                                     <Style TargetType="Ellipse">
-                                        <Setter Property="Fill" Value="{StaticResource Success}" />
+                                        <Setter Property="Fill" Value="{DynamicResource Success}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding StatusIsError}" Value="True">
-                                                <Setter Property="Fill" Value="{StaticResource Danger}" />
+                                                <Setter Property="Fill" Value="{DynamicResource Danger}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </Ellipse.Style>
                             </Ellipse>
-                            <TextBlock Text="{Binding StatusMessage}" FontSize="11.5" Foreground="{StaticResource TextDim}" />
+                            <TextBlock Text="{loc:TrBind {Binding StatusMessage}}" FontSize="11.5" Foreground="{DynamicResource TextDim}" />
                         </StackPanel>
                         <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11"
-                                   Foreground="{StaticResource TextDim}">
-                            <Run Text="{Binding MonitorName, Mode=OneWay}" />
+                                   Foreground="{DynamicResource TextDim}">
+                            <Run Text="{loc:TrBind {Binding MonitorName, Mode=OneWay}}" />
                             <Run Text=" · " />
-                            <Run Text="{Binding ResolutionText, Mode=OneWay}" />
+                            <Run Text="{loc:TrBind {Binding ResolutionText, Mode=OneWay}}" />
                             <Run Text=" @ " />
-                            <Run Text="{Binding RefreshText, Mode=OneWay}" />
+                            <Run Text="{loc:TrBind {Binding RefreshText, Mode=OneWay}}" />
                             <Run Text=" · " />
-                            <Run Text="{Binding ConnectionName, Mode=OneWay}" />
+                            <Run Text="{loc:TrBind {Binding ConnectionName, Mode=OneWay}}" />
                         </TextBlock>
                     </Grid>
                 </Border>
@@ -164,23 +164,23 @@
             <!-- ================= 提醒浮层 ================= -->
             <Border Grid.Column="1" Panel.ZIndex="20" VerticalAlignment="Bottom" HorizontalAlignment="Right"
                     Margin="0,0,28,52" Width="430" MaxWidth="430"
-                    Background="#FF131A27" BorderBrush="#FF2B3A55" BorderThickness="1" CornerRadius="14"
+                    Background="{DynamicResource ReminderBg}" BorderBrush="{DynamicResource ReminderBorder}" BorderThickness="1" CornerRadius="14"
                     Padding="18" Visibility="{Binding IsReminderVisible, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <Border Width="26" Height="26" CornerRadius="8" Background="{StaticResource PurpleGradient}">
+                        <Border Width="26" Height="26" CornerRadius="8" Background="{DynamicResource PurpleGradient}">
                             <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource IconFont}" FontSize="12"
                                        Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <TextBlock Text="{Binding ReminderTitle}" FontSize="14" FontWeight="SemiBold"
+                        <TextBlock Text="{loc:TrBind {Binding ReminderTitle}}" FontSize="14" FontWeight="SemiBold"
                                    Margin="10,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
-                    <TextBlock Text="{Binding ReminderMessage}" Style="{StaticResource Body}" FontSize="12.5"
-                               Foreground="{StaticResource TextDim}" Margin="0,10,0,0" />
+                    <TextBlock Text="{loc:TrBind {Binding ReminderMessage}}" Style="{StaticResource Body}" FontSize="12.5"
+                               Foreground="{DynamicResource TextDim}" Margin="0,10,0,0" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                        <Button Style="{StaticResource GhostButton}" Padding="14,7" Content="记录面板刷新"
+                        <Button Style="{StaticResource GhostButton}" Padding="14,7" Content="{loc:Tr '记录面板刷新'}"
                                 Command="{Binding MarkPanelRefreshCommand}" Margin="0,0,8,0" />
-                        <Button Style="{StaticResource PrimaryButton}" Padding="16,7" Content="知道了"
+                        <Button Style="{StaticResource PrimaryButton}" Padding="16,7" Content="{loc:Tr '知道了'}"
                                 Command="{Binding DismissReminderCommand}" />
                     </StackPanel>
                 </StackPanel>

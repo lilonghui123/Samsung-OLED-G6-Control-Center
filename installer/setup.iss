@@ -1,6 +1,6 @@
-; Samsung OLED G6 Control Center V1.0 安装脚本（Inno Setup 6）
+; Samsung OLED G6 Control Center V1.1 安装脚本（Inno Setup 6）
 #define AppName "Samsung OLED G6 Control Center"
-#define AppVersion "1.0"
+#define AppVersion "1.1"
 #define AppPublisher "Samsung OLED G6 Control Center"
 #define AppExe "SamsungOLEDG6ControlCenter.exe"
 
@@ -14,7 +14,7 @@ DefaultDirName=D:\Samsung OLED G6 Control Center
 DefaultGroupName=Samsung OLED G6 Control Center
 DisableProgramGroupPage=yes
 OutputDir=..\dist
-OutputBaseFilename=SamsungOLEDG6ControlCenter-v1.0-Setup
+OutputBaseFilename=SamsungOLEDG6ControlCenter-v1.1-Setup
 SetupIconFile=..\src\SamsungOLEDG6.App\Assets\app.ico
 Compression=lzma2/max
 SolidCompression=yes

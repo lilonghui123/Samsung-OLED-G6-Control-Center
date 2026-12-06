@@ -1,12 +1,12 @@
 <UserControl x:Class="SamsungOLEDG6.App.Views.HomeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:SamsungOLEDG6.App.Localization"
              xmlns:controls="clr-namespace:SamsungOLEDG6.App.Controls">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel>
 
             <!-- 头图 -->
-            <Border CornerRadius="18" Background="{StaticResource HeroGradient}" BorderBrush="#FF243149"
+            <Border CornerRadius="18" Background="{DynamicResource HeroGradient}" BorderBrush="{DynamicResource HeroBorder}"
                     BorderThickness="1" Padding="26,22">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -16,65 +16,65 @@
 
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <Border Style="{StaticResource Tag}" Background="#FF1B2C4A" BorderBrush="#FF2F4670">
-                                <TextBlock Text="ODYSSEY OLED G6" FontSize="10.5" Foreground="#FF9EC2FF" FontWeight="SemiBold" />
+                            <Border Style="{StaticResource Tag}" Background="{DynamicResource ChipBlueBg}" BorderBrush="{DynamicResource ChipBlueBorder}">
+                                <TextBlock Text="ODYSSEY OLED G6" FontSize="10.5" Foreground="{DynamicResource ChipBlueText}" FontWeight="SemiBold" />
                             </Border>
-                            <Border Style="{StaticResource Tag}" Margin="8,0,0,0" Background="#FF221A38" BorderBrush="#FF3B2F63">
-                                <TextBlock Text="V1.0 · 专业控制台" FontSize="10.5" Foreground="#FFC4B5FD" />
+                            <Border Style="{StaticResource Tag}" Margin="8,0,0,0" Background="{DynamicResource ChipPurpleBg}" BorderBrush="{DynamicResource PurpleSoftBorder}">
+                                <TextBlock Text="{loc:Tr 'V1.1 · 专业控制台'}" FontSize="10.5" Foreground="{DynamicResource PurpleSoftText}" />
                             </Border>
                         </StackPanel>
 
-                        <TextBlock Text="{Binding MonitorName}" Style="{StaticResource H1}" FontSize="34" Margin="0,12,0,0" />
+                        <TextBlock Text="{loc:TrBind {Binding MonitorName}}" Style="{StaticResource H1}" FontSize="34" Margin="0,12,0,0" />
                         <TextBlock Margin="0,6,0,0" Style="{StaticResource Caption}" FontSize="12.5">
-                            <Run Text="{Binding MonitorModel, Mode=OneWay}" />
+                            <Run Text="{loc:TrBind {Binding MonitorModel, Mode=OneWay}}" />
                             <Run Text="  ·  " />
-                            <Run Text="{Binding PanelInfo, Mode=OneWay}" />
+                            <Run Text="{loc:TrBind {Binding PanelInfo, Mode=OneWay}}" />
                             <Run Text="  ·  SN " />
-                            <Run Text="{Binding SerialNumber, Mode=OneWay}" />
+                            <Run Text="{loc:TrBind {Binding SerialNumber, Mode=OneWay}}" />
                         </TextBlock>
 
                         <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
                             <Border Style="{StaticResource Tag}" Margin="0,0,8,0">
-                                <TextBlock Text="{Binding ResolutionText}" FontSize="11.5" Foreground="#FFC7D3E8" />
+                                <TextBlock Text="{loc:TrBind {Binding ResolutionText}}" FontSize="11.5" Foreground="{DynamicResource HeroSubText}" />
                             </Border>
                             <Border Style="{StaticResource Tag}" Margin="0,0,8,0">
-                                <TextBlock Text="{Binding RefreshText}" FontSize="11.5" Foreground="#FFC7D3E8" />
+                                <TextBlock Text="{loc:TrBind {Binding RefreshText}}" FontSize="11.5" Foreground="{DynamicResource HeroSubText}" />
                             </Border>
                             <Border Style="{StaticResource Tag}" Margin="0,0,8,0">
-                                <TextBlock Text="{Binding ConnectionName}" FontSize="11.5" Foreground="#FFC7D3E8" />
+                                <TextBlock Text="{loc:TrBind {Binding ConnectionName}}" FontSize="11.5" Foreground="{DynamicResource HeroSubText}" />
                             </Border>
                             <Border Style="{StaticResource Tag}" Margin="0,0,8,0">
-                                <TextBlock Text="{Binding PanelBitDepth}" FontSize="11.5" Foreground="#FFC7D3E8" />
+                                <TextBlock Text="{loc:TrBind {Binding PanelBitDepth}}" FontSize="11.5" Foreground="{DynamicResource HeroSubText}" />
                             </Border>
                             <Border Style="{StaticResource Tag}">
-                                <TextBlock Text="{Binding EdidVersion}" FontSize="11.5" Foreground="#FFC7D3E8" />
+                                <TextBlock Text="{loc:TrBind {Binding EdidVersion}}" FontSize="11.5" Foreground="{DynamicResource HeroSubText}" />
                             </Border>
                         </StackPanel>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right">
-                        <Border CornerRadius="10" Background="#FF101724" BorderBrush="#FF263349" BorderThickness="1" Padding="14,10" MinWidth="212">
+                        <Border CornerRadius="10" Background="{DynamicResource HeroPanelBg}" BorderBrush="{DynamicResource HeroPanelBorder}" BorderThickness="1" Padding="14,10" MinWidth="212">
                             <StackPanel>
-                                <TextBlock Text="DDC/CI 通信" FontSize="10.5" Foreground="{StaticResource TextDim}" />
+                                <TextBlock Text="{loc:Tr 'DDC/CI 通信'}" FontSize="10.5" Foreground="{DynamicResource TextDim}" />
                                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                                     <Ellipse Width="7" Height="7" VerticalAlignment="Center" Margin="0,0,6,0">
                                         <Ellipse.Style>
                                             <Style TargetType="Ellipse">
-                                                <Setter Property="Fill" Value="{StaticResource Success}" />
+                                                <Setter Property="Fill" Value="{DynamicResource Success}" />
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding SelectedMonitor.DdcAvailable}" Value="False">
-                                                        <Setter Property="Fill" Value="{StaticResource Danger}" />
+                                                        <Setter Property="Fill" Value="{DynamicResource Danger}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
                                         </Ellipse.Style>
                                     </Ellipse>
-                                    <TextBlock Text="{Binding DdcShort}" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Text="{loc:TrBind {Binding DdcShort}}" FontSize="13" FontWeight="SemiBold" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
                         <Button Style="{StaticResource GhostButton}" Margin="0,8,0,0" Height="32"
-                                Command="{Binding RefreshCommand}" Content="重新识别显示器" />
+                                Command="{Binding RefreshCommand}" Content="{loc:Tr '重新识别显示器'}" />
                     </StackPanel>
                 </Grid>
             </Border>
@@ -93,54 +93,54 @@
 
                 <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,12">
                     <StackPanel>
-                        <TextBlock Text="当前分辨率" Style="{StaticResource Caption}" />
-                        <TextBlock Text="{Binding ResolutionText}" Style="{StaticResource MetricValue}" Margin="0,6,0,0" />
-                        <TextBlock Text="Windows CCD 实测输出模式" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" />
+                        <TextBlock Text="{loc:Tr '当前分辨率'}" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{loc:TrBind {Binding ResolutionText}}" Style="{StaticResource MetricValue}" Margin="0,6,0,0" />
+                        <TextBlock Text="{loc:Tr 'Windows CCD 实测输出模式'}" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,12,12">
                     <StackPanel>
-                        <TextBlock Text="当前刷新率" Style="{StaticResource Caption}" />
-                        <TextBlock Text="{Binding RefreshText}" Style="{StaticResource MetricValue}" Margin="0,6,0,0" Foreground="#FF7FB2FF" />
-                        <TextBlock Text="{Binding RefreshSupportNote}" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{loc:Tr '当前刷新率'}" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{loc:TrBind {Binding RefreshText}}" Style="{StaticResource MetricValue}" Margin="0,6,0,0" Foreground="{DynamicResource MetricBlue}" />
+                        <TextBlock Text="{loc:TrBind {Binding RefreshSupportNote}}" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="HDR 状态" Style="{StaticResource Caption}" />
-                        <TextBlock Text="{Binding HdrText}" Style="{StaticResource MetricValue}" FontSize="19" Margin="0,8,0,0" />
+                        <TextBlock Text="{loc:Tr 'HDR 状态'}" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{loc:TrBind {Binding HdrText}}" Style="{StaticResource MetricValue}" FontSize="19" Margin="0,8,0,0" />
                         <TextBlock Text="Windows Advanced Color" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
-                        <TextBlock Text="OLED 保护评分" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{loc:Tr 'OLED 保护评分'}" Style="{StaticResource Caption}" />
                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                            <TextBlock Text="{Binding ProtectionScoreText}" Style="{StaticResource MetricValue}" FontSize="30"
+                            <TextBlock Text="{loc:TrBind {Binding ProtectionScoreText}}" Style="{StaticResource MetricValue}" FontSize="30"
                                        Foreground="{Binding OledStatus.ProtectScore, Converter={StaticResource ScoreBrush}}" />
                             <TextBlock Text="/ 100" Style="{StaticResource Caption}" VerticalAlignment="Bottom" Margin="6,0,0,5" />
                         </StackPanel>
-                        <TextBlock Text="{Binding RiskLevel}" FontSize="11.5" Margin="0,4,0,0"
+                        <TextBlock Text="{loc:TrBind {Binding RiskLevel}}" FontSize="11.5" Margin="0,4,0,0"
                                    Foreground="{Binding OledStatus.ProtectScore, Converter={StaticResource ScoreBrush}}" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
-                        <TextBlock Text="当前亮度（OSD 值）" Style="{StaticResource Caption}" />
-                        <TextBlock Text="{Binding BrightnessText}" Style="{StaticResource MetricValue}" FontSize="22" Margin="0,8,0,0" />
-                        <TextBlock Text="VCP 0x10 实时回读" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" />
+                        <TextBlock Text="{loc:Tr '当前亮度（OSD 值）'}" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{loc:TrBind {Binding BrightnessText}}" Style="{StaticResource MetricValue}" FontSize="22" Margin="0,8,0,0" />
+                        <TextBlock Text="{loc:Tr 'VCP 0x10 实时回读'}" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock Text="显卡与驱动" Style="{StaticResource Caption}" />
-                        <TextBlock Text="{Binding GpuName}" FontSize="15" FontWeight="SemiBold" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{Binding GpuDriver}" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{loc:Tr '显卡与驱动'}" Style="{StaticResource Caption}" />
+                        <TextBlock Text="{loc:TrBind {Binding GpuName}}" FontSize="15" FontWeight="SemiBold" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{loc:TrBind {Binding GpuDriver}}" Style="{StaticResource Caption}" FontSize="11" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Border>
             </Grid>
@@ -155,48 +155,48 @@
                 <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <Grid>
-                            <TextBlock Text="亮度实时调节" Style="{StaticResource H2}" />
+                            <TextBlock Text="{loc:Tr '亮度实时调节'}" Style="{StaticResource H2}" />
                             <Border HorizontalAlignment="Right" Style="{StaticResource Tag}" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding BrightnessText}" FontSize="11" Foreground="#FFC7D3E8" />
+                                <TextBlock Text="{loc:TrBind {Binding BrightnessText}}" FontSize="11" Foreground="{DynamicResource HeroSubText}" />
                             </Border>
                         </Grid>
-                        <TextBlock Text="拖动后写入显示器（VCP 0x10），再回读校验实际生效值。" Style="{StaticResource Caption}" Margin="0,4,0,10" />
+                        <TextBlock Text="{loc:Tr '拖动后写入显示器（VCP 0x10），再回读校验实际生效值。'}" Style="{StaticResource Caption}" Margin="0,4,0,10" />
                         <Slider Style="{StaticResource FlatSlider}" Minimum="0" Maximum="100"
                                 Value="{Binding HomeBrightnessPercent, Mode=TwoWay}"
                                 IsEnabled="{Binding BrightnessParameter.IsSupported}" />
                         <controls:Sparkline Height="74" Margin="0,10,0,0" Values="{Binding BrightnessHistory}"
-                                            Stroke="{StaticResource Accent}" />
-                        <TextBlock Text="上图为本次运行期间真实回读的亮度百分比采样。" Style="{StaticResource Caption}"
+                                            Stroke="{DynamicResource Accent}" />
+                        <TextBlock Text="{loc:Tr '上图为本次运行期间真实回读的亮度百分比采样。'}" Style="{StaticResource Caption}"
                                    FontSize="10.5" Margin="0,6,0,0" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Column="1" Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock Text="OLED 面板保护" Style="{StaticResource H2}" />
-                        <TextBlock Text="{Binding StaticText}" Style="{StaticResource Body}" FontSize="12.5" Margin="0,6,0,0" />
-                        <Border Height="1" Background="{StaticResource HairLine}" Margin="0,12" />
+                        <TextBlock Text="{loc:Tr 'OLED 面板保护'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:TrBind {Binding StaticText}}" Style="{StaticResource Body}" FontSize="12.5" Margin="0,6,0,0" />
+                        <Border Height="1" Background="{DynamicResource HairLine}" Margin="0,12" />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="今日累计静态时长" Style="{StaticResource Caption}" FontSize="11" />
-                                <TextBlock Text="{Binding TodayStaticText}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                <TextBlock Text="{loc:Tr '今日累计静态时长'}" Style="{StaticResource Caption}" FontSize="11" />
+                                <TextBlock Text="{loc:TrBind {Binding TodayStaticText}}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0" />
                             </StackPanel>
                             <StackPanel Grid.Column="1">
-                                <TextBlock Text="本次会话" Style="{StaticResource Caption}" FontSize="11" />
-                                <TextBlock Text="{Binding SessionText}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                <TextBlock Text="{loc:Tr '本次会话'}" Style="{StaticResource Caption}" FontSize="11" />
+                                <TextBlock Text="{loc:TrBind {Binding SessionText}}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0" />
                             </StackPanel>
                         </Grid>
-                        <Border Height="1" Background="{StaticResource HairLine}" Margin="0,12" />
-                        <TextBlock Text="{Binding ForegroundText}" Style="{StaticResource Caption}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                        <Border Height="1" Background="{DynamicResource HairLine}" Margin="0,12" />
+                        <TextBlock Text="{loc:TrBind {Binding ForegroundText}}" Style="{StaticResource Caption}" FontSize="11" TextTrimming="CharacterEllipsis" />
                         <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                            <Button Style="{StaticResource PrimaryButton}" Padding="14,7" Content="进入保护中心"
+                            <Button Style="{StaticResource PrimaryButton}" Padding="14,7" Content="{loc:Tr '进入保护中心'}"
                                     Command="{Binding NavigateCommand}" CommandParameter="Oled" />
                             <Button Style="{StaticResource GhostButton}" Padding="14,7" Margin="8,0,0,0"
-                                    Content="记录面板刷新" Command="{Binding MarkPanelRefreshCommand}" />
+                                    Content="{loc:Tr '记录面板刷新'}" Command="{Binding MarkPanelRefreshCommand}" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -210,23 +210,23 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="快捷操作" Style="{StaticResource H2}" />
-                        <TextBlock Text="这些操作全部走 Windows 显示配置或显示器 DDC/CI，不经过任何第三方驱动。" Style="{StaticResource Caption}" Margin="0,4,0,0" />
+                        <TextBlock Text="{loc:Tr '快捷操作'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:Tr '这些操作全部走 Windows 显示配置或显示器 DDC/CI，不经过任何第三方驱动。'}" Style="{StaticResource Caption}" Margin="0,4,0,0" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button Style="{StaticResource GhostButton}" Margin="0,0,8,0" Content="游戏预设"
+                        <Button Style="{StaticResource GhostButton}" Margin="0,0,8,0" Content="{loc:Tr '游戏预设'}"
                                 Command="{Binding NavigateCommand}" CommandParameter="Game" />
-                        <Button Style="{StaticResource GhostButton}" Margin="0,0,8,0" Content="刷新率"
+                        <Button Style="{StaticResource GhostButton}" Margin="0,0,8,0" Content="{loc:Tr '刷新率'}"
                                 Command="{Binding NavigateCommand}" CommandParameter="Refresh" />
-                        <Button Style="{StaticResource GhostButton}" Margin="0,0,8,0" Content="色彩管理"
+                        <Button Style="{StaticResource GhostButton}" Margin="0,0,8,0" Content="{loc:Tr '色彩管理'}"
                                 Command="{Binding NavigateCommand}" CommandParameter="Color" />
-                        <Button Style="{StaticResource PrimaryButton}" Content="显示器 OSD 指引"
+                        <Button Style="{StaticResource PrimaryButton}" Content="{loc:Tr '显示器 OSD 指引'}"
                                 Command="{Binding OpenOsdGuideCommand}" CommandParameter="general" />
                     </StackPanel>
                 </Grid>
             </Border>
 
-            <TextBlock Text="{Binding DiagnosticSummary}" Style="{StaticResource Caption}" FontSize="10.5"
+            <TextBlock Text="{loc:TrBind {Binding DiagnosticSummary}}" Style="{StaticResource Caption}" FontSize="10.5"
                        Margin="4,12,4,0" TextWrapping="Wrap" />
         </StackPanel>
     </ScrollViewer>

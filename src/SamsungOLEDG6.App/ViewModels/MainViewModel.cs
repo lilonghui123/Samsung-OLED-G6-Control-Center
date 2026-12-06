@@ -4,6 +4,8 @@ using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using SamsungOLEDG6.App.Localization;
+using SamsungOLEDG6.App.Services;
 using SamsungOLEDG6.Core.Logging;
 using SamsungOLEDG6.Core.Models;
 using SamsungOLEDG6.Core.Services;
@@ -54,7 +56,7 @@ public sealed class GameModeVm : ObservableObject
 /// </summary>
 public sealed class MainViewModel : ObservableObject, IDisposable
 {
-    private const string AppVersion = "V1.0";
+    private const string AppVersion = "V1.1";
     private const string ProductName = "Samsung OLED G6 Control Center";
 
     private readonly FileLogger _log;
@@ -122,6 +124,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         _log = new FileLogger();
         _settingsService = new SettingsService(_log);
         var settings = _settingsService.Load();
+        LocalizationService.Instance.SetLanguage(settings.Language);
         _profileService = new ProfileService(_log, _settingsService.DataDirectory);
         _monitorService = new MonitorService(_log);
         _modeService = new DisplayModeService(_log);
@@ -183,6 +186,10 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         TaskbarDimEnabled = settings.TaskbarDimEnabled;
         TaskbarDimOpacity = settings.TaskbarDimOpacity;
         DarkDesktopHint = settings.DarkDesktopHint;
+        SelectedAppearance = ModeToLabel(settings.AppearanceMode);
+        SelectedLanguage = string.Equals(settings.Language, "en-US", StringComparison.OrdinalIgnoreCase) ? "English" : "中文";
+        ThemeManager.ThemeChanged += (_, _) =>
+            _dispatcher.BeginInvoke(new Action(() => ThemeStatusText = BuildThemeStatus(ThemeManager.Mode)));
         CurrentPage = string.IsNullOrWhiteSpace(settings.LastPage) ? "Home" : settings.LastPage;
 
         RefreshHardware(initial: true);
@@ -1605,6 +1612,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private bool _taskbarDimEnabled;
     private double _taskbarDimOpacity;
     private bool _darkDesktopHint;
+    private string _selectedAppearance = "跟随系统";
+    private string _themeStatusText = "深色";
+    private string _selectedLanguage = "中文";
 
     public bool ToggleStartWithWindows
     {
@@ -1724,6 +1734,74 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     }
 
     public event Action<bool, double>? TaskbarDimChanged;
+
+    // ---------------- 外观（浅色 / 深色 / 跟随系统） ----------------
+
+    public IReadOnlyList<string> AppearanceOptions { get; } = new[] { "跟随系统", "浅色", "深色" };
+
+    public string SelectedAppearance
+    {
+        get => _selectedAppearance;
+        set
+        {
+            var mode = LabelToMode(value);
+            var changed = Set(ref _selectedAppearance, value);
+            if (changed)
+            {
+                _settingsService.Current.AppearanceMode = mode;
+                ScheduleSave();
+            }
+
+            ThemeManager.SetMode(mode);
+            ThemeStatusText = BuildThemeStatus(mode);
+        }
+    }
+
+    public string ThemeStatusText
+    {
+        get => _themeStatusText;
+        private set => Set(ref _themeStatusText, value);
+    }
+
+    // ---------------- 界面语言（中文 / English） ----------------
+
+    public IReadOnlyList<string> LanguageOptions { get; } = new[] { "中文", "English" };
+
+    public string SelectedLanguage
+    {
+        get => _selectedLanguage;
+        set
+        {
+            var code = string.Equals(value, "English", StringComparison.OrdinalIgnoreCase) ? "en-US" : "zh-CN";
+            var changed = Set(ref _selectedLanguage, value);
+            LocalizationService.Instance.SetLanguage(code);
+            if (changed)
+            {
+                _settingsService.Current.Language = code;
+                ScheduleSave();
+            }
+        }
+    }
+
+    private static string LabelToMode(string? label) => label switch
+    {
+        "浅色" => "Light",
+        "深色" => "Dark",
+        _ => "System"
+    };
+
+    private static string ModeToLabel(string? mode) => mode switch
+    {
+        "Light" => "浅色",
+        "Dark" => "深色",
+        _ => "跟随系统"
+    };
+
+    private static string BuildThemeStatus(string mode)
+    {
+        var current = ThemeManager.IsLight ? "浅色" : "深色";
+        return mode == "System" ? $"跟随系统 · 当前{current}" : $"固定{current}";
+    }
 
     private void ScheduleSave()
     {

@@ -1,5 +1,7 @@
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using SamsungOLEDG6.App.Localization;
 
 namespace SamsungOLEDG6.App.Views;
 
@@ -9,10 +11,11 @@ public partial class OsdGuideWindow : Window
     public OsdGuideWindow(string key)
     {
         InitializeComponent();
+        var loc = LocalizationService.Instance;
         var (title, subtitle, steps) = GuideContent.For(key);
-        TitleText.Text = title;
-        SubtitleText.Text = subtitle;
-        StepsList.ItemsSource = steps;
+        TitleText.Text = loc.T(title);
+        SubtitleText.Text = loc.T(subtitle);
+        StepsList.ItemsSource = steps.Select(loc.T).ToArray();
     }
 
     private void OnDragWindow(object sender, MouseButtonEventArgs e)

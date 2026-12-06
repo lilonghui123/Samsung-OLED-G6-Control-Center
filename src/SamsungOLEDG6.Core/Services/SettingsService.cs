@@ -20,6 +20,12 @@ public sealed class AppSettings
     public double TaskbarDimOpacity { get; set; } = 0.35;
     public bool DarkDesktopHint { get; set; } = true;
 
+    /// <summary>外观模式：System（跟随系统）/ Light / Dark。</summary>
+    public string AppearanceMode { get; set; } = "System";
+
+    /// <summary>界面语言：zh-CN / en-US。</summary>
+    public string Language { get; set; } = "zh-CN";
+
     public string? LastMonitorKey { get; set; }
     public int SamplingSeconds { get; set; } = 30;
     public string LastPage { get; set; } = "Home";

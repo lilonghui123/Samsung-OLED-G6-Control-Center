@@ -1,0 +1,95 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ================= 浅色配色（随系统 / 手动切换） ================= -->
+    <Color x:Key="BgColor">#FFF2F5FA</Color>
+    <Color x:Key="SurfaceColor">#FFFFFFFF</Color>
+    <Color x:Key="Surface2Color">#FFF6F8FC</Color>
+    <Color x:Key="Surface3Color">#FFEDF1F8</Color>
+    <Color x:Key="BorderColor">#FFDCE3EE</Color>
+    <Color x:Key="TextColor">#FF111827</Color>
+    <Color x:Key="TextDimColor">#FF5B6678</Color>
+    <Color x:Key="AccentColor">#FF2563EB</Color>
+    <Color x:Key="Accent2Color">#FF4F46E5</Color>
+    <Color x:Key="PurpleColor">#FF7C3AED</Color>
+    <Color x:Key="SuccessColor">#FF16A34A</Color>
+    <Color x:Key="WarningColor">#FFD97706</Color>
+    <Color x:Key="DangerColor">#FFDC2626</Color>
+
+    <SolidColorBrush x:Key="Bg" Color="{StaticResource BgColor}" />
+    <SolidColorBrush x:Key="Surface" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="Surface2" Color="{StaticResource Surface2Color}" />
+    <SolidColorBrush x:Key="Surface3" Color="{StaticResource Surface3Color}" />
+    <SolidColorBrush x:Key="HairLine" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="Text" Color="{StaticResource TextColor}" />
+    <SolidColorBrush x:Key="TextDim" Color="{StaticResource TextDimColor}" />
+    <SolidColorBrush x:Key="MonoText" Color="#FF334155" />
+    <SolidColorBrush x:Key="Accent" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="Accent2" Color="{StaticResource Accent2Color}" />
+    <SolidColorBrush x:Key="Purple" Color="{StaticResource PurpleColor}" />
+    <SolidColorBrush x:Key="Success" Color="{StaticResource SuccessColor}" />
+    <SolidColorBrush x:Key="Warning" Color="{StaticResource WarningColor}" />
+    <SolidColorBrush x:Key="Danger" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="Track" Color="#FFDDE4EE" />
+    <SolidColorBrush x:Key="ToggleTrack" Color="#FFC9D3E2" />
+    <SolidColorBrush x:Key="ToggleKnob" Color="#FF6B7688" />
+    <SolidColorBrush x:Key="ScrollThumb" Color="#FFC4CEDF" />
+    <SolidColorBrush x:Key="BorderStrong" Color="#FFB7C5DB" />
+
+    <SolidColorBrush x:Key="NavBg" Color="#FFF7F9FC" />
+    <SolidColorBrush x:Key="NavBorder" Color="#FFE3E9F2" />
+    <SolidColorBrush x:Key="NavHover" Color="#FFEDF2FA" />
+    <SolidColorBrush x:Key="NavSelected" Color="#FFE4EEFD" />
+    <SolidColorBrush x:Key="WindowBorder" Color="#FFD7DEEA" />
+    <SolidColorBrush x:Key="TopBarBg" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Divider" Color="#FFE3E9F2" />
+    <SolidColorBrush x:Key="WindowHover" Color="#FFE9EFF9" />
+    <SolidColorBrush x:Key="ComboHover" Color="#FFEDF2FA" />
+    <SolidColorBrush x:Key="ComboSelected" Color="#FFDEEAFD" />
+
+    <SolidColorBrush x:Key="TagBg" Color="#FFEEF2F9" />
+    <SolidColorBrush x:Key="TagBorder" Color="#FFD8E1EE" />
+    <SolidColorBrush x:Key="TagBg2" Color="#FFEDF2FA" />
+    <SolidColorBrush x:Key="TagBorder2" Color="#FFD5DFEE" />
+    <SolidColorBrush x:Key="InputBg" Color="#FFF7F9FC" />
+
+    <SolidColorBrush x:Key="HeroBorder" Color="#FFD9E2F0" />
+    <SolidColorBrush x:Key="HeroBorder2" Color="#FFE2D9F5" />
+    <SolidColorBrush x:Key="PurpleSoftBorder" Color="#FFCBBBF2" />
+    <SolidColorBrush x:Key="PurpleSoftText" Color="#FF6D28D9" />
+    <SolidColorBrush x:Key="HeroPanelBg" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="HeroPanelBorder" Color="#FFDDE5F2" />
+    <SolidColorBrush x:Key="HeroRingBg" Color="#FFF2F5FC" />
+    <SolidColorBrush x:Key="HeroSubText" Color="#FF47566E" />
+    <SolidColorBrush x:Key="MetricBlue" Color="#FF2563EB" />
+
+    <SolidColorBrush x:Key="ChipBlueBg" Color="#FFE4EEFD" />
+    <SolidColorBrush x:Key="ChipBlueBorder" Color="#FFBFD5F6" />
+    <SolidColorBrush x:Key="ChipBlueText" Color="#FF1D4ED8" />
+    <SolidColorBrush x:Key="ChipPurpleBg" Color="#FFF0E9FE" />
+
+    <SolidColorBrush x:Key="SuccessBg" Color="#FFE9F8EF" />
+    <SolidColorBrush x:Key="SuccessBorder" Color="#FFB7E3C8" />
+    <SolidColorBrush x:Key="SuccessText" Color="#FF15803D" />
+    <SolidColorBrush x:Key="WarningBg" Color="#FFFDF4E4" />
+    <SolidColorBrush x:Key="WarningBorder" Color="#FFEFD5AA" />
+    <SolidColorBrush x:Key="WarningText" Color="#FFB45309" />
+    <SolidColorBrush x:Key="ReminderBg" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="ReminderBorder" Color="#FFCFDAEC" />
+
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF2563EB" Offset="0" />
+        <GradientStop Color="#FF4F46E5" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PurpleGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF7C3AED" Offset="0" />
+        <GradientStop Color="#FF2563EB" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeroGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFFFFFFF" Offset="0" />
+        <GradientStop Color="#FFF6F9FF" Offset="0.55" />
+        <GradientStop Color="#FFEEF2FE" Offset="1" />
+    </LinearGradientBrush>
+</ResourceDictionary>

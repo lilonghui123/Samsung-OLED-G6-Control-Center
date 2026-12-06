@@ -1,0 +1,50 @@
+Samsung OLED G6 Control Center V1.1（双语与浅色模式）
+================================================
+
+发布日期：2026-12-06
+适用显示器：Samsung Odyssey OLED G61SD（LS27DG610，EDID 产品码 0x7779）
+适用系统：Windows 10 1809+ / Windows 11（64 位）
+界面语言：简体中文 / English（实时切换）
+外观：跟随系统 / 浅色 / 深色
+
+一、本版新增
+1. 界面中英双语
+   - 软件设置 → 外观 → 界面语言，可在“中文 / English”之间即时切换，无需重启。
+   - 九个页面、侧边导航、按钮、表头、说明文字、OSD 操作指引、托盘菜单全部双语。
+   - 状态栏与动态提示（识别结果、写入结果、配置应用、主题状态、VCP 读取等）按句式中英转换。
+   - 语言选择写入 settings.json，下次启动自动恢复。
+   - 截图/自检参数新增 --lang=en / --lang=zh，便于界面验收。
+
+2. 浅色模式随系统切换
+   - 外观三档：跟随系统 / 浅色 / 深色。
+   - 选择“跟随系统”后监听 Windows 个性化设置与显示设置变化，系统切换浅色/深色时立即同步，无需重启。
+   - 全部颜色拆分为 Palette.Dark.xaml / Palette.Light.xaml，控件统一使用语义色键与 DynamicResource。
+   - 退出时解除系统事件订阅，避免后台线程拖住进程。
+
+3. 硬件监控字体对比度修复
+   - 浅色主题下行标签、参数值改用正文色，字号 12.5，避免发灰。
+   - 运行日志与日志目录改用正文色 + Medium 字重，浅色下清晰可读。
+   - VCP 表“类型”列改用正文色；等宽字体新增 MonoText 语义色（深色 #C3CBD9 / 浅色 #334155）。
+   - VCP 未读到时显示明确说明，不再留下空表。
+
+二、验收记录
+1. dotnet build 全解决方案：0 警告，0 错误。
+2. 以安装版 EXE 实机截图验收：
+   - 中文浅色 9 张：versions/v1.1_双语与浅色模式/screenshots
+   - 中文深色 9 张：versions/v1.1_双语与浅色模式/screenshots-dark
+   - 英文浅色 9 张：versions/v1.1_双语与浅色模式/screenshots-en
+3. 安装包静默安装到 D:\Samsung OLED G6 Control Center，文件版本 1.1.0.0。
+4. GitHub README 中英双语，新增 docs/USER-GUIDE.en.md；v1.0 版本与 Release 保留。
+
+三、文件说明
+- exe\SamsungOLEDG6ControlCenter.exe：v1.1 单文件自包含程序（win-x64）
+- src\：v1.1 完整源码（不含 bin/obj）
+- screenshots\：中文浅色界面截图
+- screenshots-dark\：中文深色界面截图
+- screenshots-en\：英文浅色界面截图
+- 版本说明.txt：本文件
+
+四、已知边界
+1. DDC/CI 行为取决于显示器固件；截图环境未连接实体显示器时，VCP 表会显示“本次未读到 VCP 代码”。
+2. 运行日志内容保留程序原始输出语言（便于对照 Win32 错误码），界面框架与提示已双语。
+3. 亮度等参数在 HDR 开启时由显示器接管，写入仍执行，观感变化可能不明显。

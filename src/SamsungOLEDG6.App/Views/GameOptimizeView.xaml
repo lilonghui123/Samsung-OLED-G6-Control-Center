@@ -1,6 +1,6 @@
 <UserControl x:Class="SamsungOLEDG6.App.Views.GameOptimizeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:SamsungOLEDG6.App.Localization">
     <ScrollViewer Style="{StaticResource PageScroll}">
         <StackPanel>
 
@@ -11,12 +11,12 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="游戏显示优化中心" Style="{StaticResource H2}" />
-                        <TextBlock Text="每个预设只写入真实可用的通道，未开放的功能会明确标注，不会伪造。"
+                        <TextBlock Text="{loc:Tr '游戏显示优化中心'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:Tr '每个预设只写入真实可用的通道，未开放的功能会明确标注，不会伪造。'}"
                                    Style="{StaticResource Caption}" Margin="0,4,0,0" MaxWidth="760" HorizontalAlignment="Left" TextWrapping="Wrap" />
                     </StackPanel>
                     <Button Grid.Column="1" Style="{StaticResource GhostButton}" VerticalAlignment="Center" Padding="14,7"
-                            Content="显示器游戏菜单说明" Command="{Binding OpenOsdGuideCommand}" CommandParameter="game" />
+                            Content="{loc:Tr '显示器游戏菜单说明'}" Command="{Binding OpenOsdGuideCommand}" CommandParameter="game" />
                 </Grid>
             </Border>
 
@@ -32,24 +32,24 @@
                             <StackPanel>
                                 <Grid>
                                     <Border Width="38" Height="38" CornerRadius="11" HorizontalAlignment="Left"
-                                            Background="{StaticResource PurpleGradient}">
-                                        <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource IconFont}"
+                                            Background="{DynamicResource PurpleGradient}">
+                                        <TextBlock Text="{loc:TrBind {Binding Glyph}}" FontFamily="{StaticResource IconFont}"
                                                    FontSize="16" Foreground="White" HorizontalAlignment="Center"
                                                    VerticalAlignment="Center" />
                                     </Border>
                                     <Border HorizontalAlignment="Right" VerticalAlignment="Top"
-                                            Style="{StaticResource Tag}" Background="#FF10261A" BorderBrush="#FF1E4A31"
+                                            Style="{StaticResource Tag}" Background="{DynamicResource SuccessBg}" BorderBrush="{DynamicResource SuccessBorder}"
                                             Visibility="{Binding IsApplied, Converter={StaticResource BoolToVisibility}}">
-                                        <TextBlock Text="已应用" FontSize="10" Foreground="#FF6EE7A0" />
+                                        <TextBlock Text="{loc:Tr '已应用'}" FontSize="10" Foreground="{DynamicResource SuccessText}" />
                                     </Border>
                                 </Grid>
-                                <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,0" />
-                                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Caption}" FontSize="11"
+                                <TextBlock Text="{loc:TrBind {Binding Name}}" FontSize="15" FontWeight="SemiBold" Margin="0,12,0,0" />
+                                <TextBlock Text="{loc:TrBind {Binding Subtitle}}" Style="{StaticResource Caption}" FontSize="11"
                                            Margin="0,3,0,0" TextWrapping="Wrap" Height="34" />
-                                <TextBlock Text="{Binding ParamsText}" Style="{StaticResource Mono}" FontSize="9.5"
+                                <TextBlock Text="{loc:TrBind {Binding ParamsText}}" Style="{StaticResource Mono}" FontSize="9.5"
                                            Margin="0,6,0,0" TextWrapping="Wrap" />
                                 <Button Style="{StaticResource PrimaryButton}" Margin="0,14,0,0" Height="34"
-                                        Content="应用此预设"
+                                        Content="{loc:Tr '应用此预设'}"
                                         Command="{Binding DataContext.ApplyGameModeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                         CommandParameter="{Binding}" />
                             </StackPanel>
@@ -66,33 +66,33 @@
 
                 <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,14,0">
                     <StackPanel>
-                        <TextBlock Text="保存为自定义配置" Style="{StaticResource H2}" />
-                        <TextBlock Text="把当前亮度、对比度、锐度、RGB、色彩预设、刷新率与 HDR 状态保存为一个可复用配置。"
+                        <TextBlock Text="{loc:Tr '保存为自定义配置'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:Tr '把当前亮度、对比度、锐度、RGB、色彩预设、刷新率与 HDR 状态保存为一个可复用配置。'}"
                                    Style="{StaticResource Caption}" Margin="0,4,0,12" />
                         <TextBox Height="34" VerticalContentAlignment="Center" Padding="10,0"
-                                 Background="{StaticResource Surface2}" BorderBrush="{StaticResource HairLine}"
-                                 BorderThickness="1" Foreground="{StaticResource Text}" FontSize="13"
+                                 Background="{DynamicResource Surface2}" BorderBrush="{DynamicResource HairLine}"
+                                 BorderThickness="1" Foreground="{DynamicResource Text}" FontSize="13"
                                  Text="{Binding NewProfileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Style="{StaticResource PrimaryButton}" Padding="16,8" Content="保存当前状态"
+                            <Button Style="{StaticResource PrimaryButton}" Padding="16,8" Content="{loc:Tr '保存当前状态'}"
                                     Command="{Binding SaveProfileCommand}" />
                             <Button Style="{StaticResource GhostButton}" Padding="16,8" Margin="8,0,0,0"
-                                    Content="打开配置管理" Command="{Binding NavigateCommand}" CommandParameter="Profiles" />
+                                    Content="{loc:Tr '打开配置管理'}" Command="{Binding NavigateCommand}" CommandParameter="Profiles" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Column="1" Style="{StaticResource Card}">
                     <StackPanel>
-                        <TextBlock Text="游戏相关但仅 OSD 可调" Style="{StaticResource H2}" />
-                        <TextBlock Text="三星 G61SD 的以下项目没有通过 DDC/CI 开放，本软件只给出操作路径："
+                        <TextBlock Text="{loc:Tr '游戏相关但仅 OSD 可调'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:Tr '三星 G61SD 的以下项目没有通过 DDC/CI 开放，本软件只给出操作路径：'}"
                                    Style="{StaticResource Caption}" Margin="0,4,0,8" />
-                        <TextBlock Text="· 响应时间（Standard / Faster / Extreme）" Style="{StaticResource Body}" FontSize="12" />
-                        <TextBlock Text="· 动态亮度 / 峰值亮度" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
-                        <TextBlock Text="· 游戏 HDR 色调映射与局部调光" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
-                        <TextBlock Text="· 虚拟准星、屏幕尺寸、黑平衡细节" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
+                        <TextBlock Text="{loc:Tr '· 响应时间（Standard / Faster / Extreme）'}" Style="{StaticResource Body}" FontSize="12" />
+                        <TextBlock Text="{loc:Tr '· 动态亮度 / 峰值亮度'}" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
+                        <TextBlock Text="{loc:Tr '· 游戏 HDR 色调映射与局部调光'}" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
+                        <TextBlock Text="{loc:Tr '· 虚拟准星、屏幕尺寸、黑平衡细节'}" Style="{StaticResource Body}" FontSize="12" Margin="0,4,0,0" />
                         <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Margin="0,12,0,0"
-                                Padding="12,6" Content="打开 OSD 操作说明"
+                                Padding="12,6" Content="{loc:Tr '打开 OSD 操作说明'}"
                                 Command="{Binding OpenOsdGuideCommand}" CommandParameter="game" />
                     </StackPanel>
                 </Border>
@@ -100,8 +100,8 @@
 
             <Border Style="{StaticResource Card}" Margin="0,14,0,0">
                 <StackPanel>
-                    <TextBlock Text="应用预设时实际发生了什么" Style="{StaticResource H2}" />
-                    <TextBlock Text="软件先读取显示器当前 VCP 值与 Windows 显示模式，再逐项写入；写入后立即回读，若实际值未变化会在状态栏提示失败原因。刷新率切换通过 Windows 显示配置 API 请求，若显卡不接受该模式会回退到原模式。"
+                    <TextBlock Text="{loc:Tr '应用预设时实际发生了什么'}" Style="{StaticResource H2}" />
+                    <TextBlock Text="{loc:Tr '软件先读取显示器当前 VCP 值与 Windows 显示模式，再逐项写入；写入后立即回读，若实际值未变化会在状态栏提示失败原因。刷新率切换通过 Windows 显示配置 API 请求，若显卡不接受该模式会回退到原模式。'}"
                                Style="{StaticResource Caption}" Margin="0,6,0,0" />
                 </StackPanel>
             </Border>

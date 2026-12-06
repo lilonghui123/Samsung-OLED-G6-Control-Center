@@ -1,0 +1,204 @@
+<UserControl x:Class="SamsungOLEDG6.App.Views.DisplayControlView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:SamsungOLEDG6.App.Localization">
+    <UserControl.Resources>
+        <Style x:Key="PresetChip" TargetType="Button">
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="8" Background="{DynamicResource Surface2}"
+                                BorderBrush="{DynamicResource HairLine}" BorderThickness="1" Padding="12,7" MinWidth="96">
+                            <StackPanel>
+                                <TextBlock x:Name="lbl" Text="{loc:TrBind {Binding Label}}" FontSize="12.5" />
+                                <TextBlock x:Name="sub" Text="{loc:TrBind {Binding ValueText}}" FontSize="10"
+                                           Foreground="{DynamicResource TextDim}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource Surface3}" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource Accent}" />
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource NavSelected}" />
+                                <Setter TargetName="lbl" Property="Foreground" Value="{DynamicResource ChipBlueText}" />
+                                <Setter TargetName="lbl" Property="FontWeight" Value="SemiBold" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer Style="{StaticResource PageScroll}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.18*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左：可写参数 -->
+            <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr '图像参数（DDC/CI 可写）'}" Style="{StaticResource H2}" />
+                                <TextBlock Text="{loc:Tr '下列参数已通过 VCP 能力表确认可读写；拖动后 260ms 防抖写入并回读校验。'}"
+                                           Style="{StaticResource Caption}" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource Tag}"
+                                    Background="{DynamicResource SuccessBg}" BorderBrush="{DynamicResource SuccessBorder}">
+                                <TextBlock Text="{loc:Tr '实测可写'}" FontSize="10.5" Foreground="{DynamicResource SuccessText}" />
+                            </Border>
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding PictureParameters}" Margin="0,14,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource CardTight}" Background="{DynamicResource Surface2}"
+                                            Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <Grid>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{loc:TrBind {Binding Label}}" FontSize="13" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{loc:TrBind {Binding CodeText}}" Style="{StaticResource Caption}"
+                                                               FontSize="10.5" Margin="8,1,0,0" />
+                                                </StackPanel>
+                                                <TextBlock HorizontalAlignment="Right" Text="{loc:TrBind {Binding DisplayValue}}"
+                                                           FontSize="13" FontWeight="SemiBold" />
+                                            </Grid>
+                                            <Slider Style="{StaticResource FlatSlider}" Margin="0,8,0,0"
+                                                    Minimum="0" Maximum="{Binding Maximum}"
+                                                    Value="{Binding Value, Mode=TwoWay}"
+                                                    IsEnabled="{Binding IsSupported}" />
+                                            <Grid Margin="0,4,0,0">
+                                                <TextBlock Text="{loc:TrBind {Binding StatusText}}" Style="{StaticResource Caption}" FontSize="10.5" />
+                                                <TextBlock HorizontalAlignment="Right" Text="{loc:TrBind {Binding Hint}}"
+                                                           Style="{StaticResource Caption}" FontSize="10.5" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr 'HDR 与 Windows 显示配置'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:Tr 'HDR 开关由 Windows 显示配置（CCD API）控制，而不是显示器 OSD。切换时屏幕会短暂黑屏，属于正常现象。'}"
+                                   Style="{StaticResource Caption}" Margin="0,4,0,12" />
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr '当前 HDR 状态'}" Style="{StaticResource Caption}" FontSize="11" />
+                                <TextBlock Text="{loc:TrBind {Binding HdrText}}" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <Button HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Style="{StaticResource PrimaryButton}" Padding="16,8"
+                                    Content="{loc:Tr '切换 HDR'}" Command="{Binding ToggleHdrCommand}"
+                                    IsEnabled="{Binding IsHdrSupported}" />
+                        </Grid>
+                        <TextBlock Text="{loc:Tr '若按钮不可用，说明这块屏在当前接口/分辨率下未声明 Advanced Color 支持。'}"
+                                   Style="{StaticResource Caption}" FontSize="10.5" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 右：预设 / 输入源 / 仅 OSD -->
+            <StackPanel Grid.Column="1">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr '色彩预设（显示器硬件）'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:Tr 'VCP 0x14 声明的硬件预设。切换后所有画面来源都会跟随变化。'}"
+                                   Style="{StaticResource Caption}" Margin="0,4,0,12" />
+                        <ItemsControl ItemsSource="{Binding ColorPresets}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource PresetChip}"
+                                            Command="{Binding DataContext.ApplyColorPresetCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}" ToolTip="{loc:TrBind {Binding Detail}}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr '输入信号源'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:Tr 'VCP 0x60 声明的输入端口。切换到未接线的端口会导致无画面，请确认线缆后再操作。'}"
+                                   Style="{StaticResource Caption}" Margin="0,4,0,12" />
+                        <ItemsControl ItemsSource="{Binding InputSources}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource PresetChip}"
+                                            Command="{Binding DataContext.ApplyInputSourceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}" ToolTip="{loc:TrBind {Binding Detail}}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr '仅能通过显示器 OSD 调节'}" Style="{StaticResource H2}" />
+                        <TextBlock Text="{loc:Tr '以下功能未在 G61SD 的 DDC/CI 能力表中开放，本软件不会伪造远程控制，只提供实体按键操作路径。'}"
+                                   Style="{StaticResource Caption}" Margin="0,4,0,12" />
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr '饱和度 / Gamma / 黑色均衡器'}" FontSize="12.5" />
+                                <TextBlock Text="{loc:Tr '图像 → 专家设置'}" Style="{StaticResource Caption}" FontSize="10.5" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource GhostButton}" Padding="12,5"
+                                    Content="{loc:Tr '查看步骤'}" Command="{Binding OpenOsdGuideCommand}" CommandParameter="picture" />
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr '图像模式 / Eye Saver / 屏幕比例'}" FontSize="12.5" />
+                                <TextBlock Text="{loc:Tr '图像 → 图像模式 / 护眼模式'}" Style="{StaticResource Caption}" FontSize="10.5" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource GhostButton}" Padding="12,5"
+                                    Content="{loc:Tr '查看步骤'}" Command="{Binding OpenOsdGuideCommand}" CommandParameter="mode" />
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr '响应时间 / VRR / 亮度峰值'}" FontSize="12.5" />
+                                <TextBlock Text="{loc:Tr '游戏 → 响应时间 / 动态亮度'}" Style="{StaticResource Caption}" FontSize="10.5" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource GhostButton}" Padding="12,5"
+                                    Content="{loc:Tr '查看步骤'}" Command="{Binding OpenOsdGuideCommand}" CommandParameter="game" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

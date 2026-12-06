@@ -5,6 +5,8 @@ using System.IO;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using SamsungOLEDG6.App.Localization;
+using SamsungOLEDG6.App.Services;
 using SamsungOLEDG6.App.ViewModels;
 using SamsungOLEDG6.App.Views;
 using SamsungOLEDG6.Core.Logging;
@@ -65,6 +67,21 @@ public partial class App : Application
         try
         {
             _vm = new MainViewModel();
+
+            // 截图自检可强制指定主题：--theme=light / --theme=dark，不影响已保存设置。
+            var themeArg = GetArgument(e.Args, "--theme");
+            if (!string.IsNullOrWhiteSpace(themeArg) && !string.Equals(themeArg, "screenshots", StringComparison.OrdinalIgnoreCase))
+            {
+                ThemeManager.SetMode(themeArg);
+            }
+
+            // 截图自检可强制指定语言：--lang=en / --lang=zh，不影响已保存设置。
+            var langArg = GetArgument(e.Args, "--lang");
+            if (!string.IsNullOrWhiteSpace(langArg) && !string.Equals(langArg, "screenshots", StringComparison.OrdinalIgnoreCase))
+            {
+                LocalizationService.Instance.SetLanguage(langArg);
+            }
+
             _window = new MainWindow { DataContext = _vm };
             MainWindow = _window;
 
@@ -201,9 +218,9 @@ public partial class App : Application
         };
 
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("打开控制台", null, (_, _) => _window?.ShowFromTray());
+        menu.Items.Add(LocalizationService.Instance.T("打开控制台"), null, (_, _) => _window?.ShowFromTray());
 
-        var oled = new Forms.ToolStripMenuItem("OLED 保护中心");
+        var oled = new Forms.ToolStripMenuItem(LocalizationService.Instance.T("OLED 保护中心"));
         oled.Click += (_, _) =>
         {
             _vm?.NavigateCommand.Execute("Oled");
@@ -211,7 +228,7 @@ public partial class App : Application
         };
         menu.Items.Add(oled);
 
-        var refresh = new Forms.ToolStripMenuItem("刷新率管理");
+        var refresh = new Forms.ToolStripMenuItem(LocalizationService.Instance.T("刷新率管理"));
         refresh.Click += (_, _) =>
         {
             _vm?.NavigateCommand.Execute("Refresh");
@@ -220,7 +237,7 @@ public partial class App : Application
         menu.Items.Add(refresh);
 
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("退出", null, (_, _) => ExitApp());
+        menu.Items.Add(LocalizationService.Instance.T("退出"), null, (_, _) => ExitApp());
 
         _tray.ContextMenuStrip = menu;
         _tray.DoubleClick += (_, _) => _window?.ShowFromTray();
@@ -309,6 +326,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        ThemeManager.Shutdown();
         try
         {
             _tray?.Dispose();
