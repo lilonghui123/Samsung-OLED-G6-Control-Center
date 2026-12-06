@@ -44,6 +44,11 @@
 程序为单文件自包含 EXE（win-x64），无需安装 .NET 运行时。
 数据目录：`%LOCALAPPDATA%\SamsungOLEDG6\`（logs、settings.json、profiles.json、oled-state.json、icc\）。
 
+## 文档
+
+- 中文完整说明：[docs/使用说明.md](docs/使用说明.md)
+- English user guide: [docs/USER-GUIDE.en.md](docs/USER-GUIDE.en.md)
+
 ## 源码结构
 
 ```
